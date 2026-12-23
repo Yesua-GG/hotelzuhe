@@ -1,0 +1,150 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { HOTEL_CONFIG } from '../data/hotel';
+---
+
+<Layout
+  title="Salones Zaque y Dorado & Coworking en Paipa | Hotel Zuhe"
+  description="Alquiler de Salones Zaque (hasta 220 personas) y Dorado (hasta 80 personas), Coworking Zuhe, catering de Restaurante Nemqueteba y 45 habitaciones en Paipa."
+  canonicalPath="/salon-eventos-paipa"
+  ogImage="/images/salon-zaque.webp"
+  breadcrumbs={[
+    { name: "Inicio", url: "/" },
+    { name: "Salones y Eventos", url: "/salon-eventos-paipa" }
+  ]}
+>
+  <section class="section">
+    <div class="container">
+      <span class="badge">Eventos Sociales, Corporativos &amp; Bleisure</span>
+      <h1 class="section-title">Salones Zaque, Dorado &amp; Coworking Zuhe</h1>
+      <p class="section-subtitle">
+        Tu evento brilla con Zuhe: espacios versátiles con sonido estéreo, proyector, pantalla gigante, Wi-Fi de alta velocidad, catering propio y hospedaje para tus asistentes.
+      </p>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.75rem; margin-bottom: 3rem;">
+        <article style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;">
+          <img
+            src="/images/salon-zaque.webp"
+            alt="Salón Zaque 7mo piso Hotel Zuhe Paipa"
+            width="640"
+            height="420"
+            loading="lazy"
+            decoding="async"
+            style="height: 210px; width: 100%; object-fit: cover;"
+          />
+          <div style="padding: 1.5rem;">
+            <span class="badge">7mo Piso • 167 m²</span>
+            <h2 style="font-size: 1.45rem; margin-bottom: 0.5rem;">Salón Zaque</h2>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              Vistas panorámicas de Paipa, pista de baile, blackouts ajustables, sonido estéreo, 2 micrófonos y proyector. Capacidad: Teatro 220 | Banquetes 100 | En U 80 personas.
+            </p>
+          </div>
+        </article>
+
+        <article style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;">
+          <img
+            src="/images/salon-dorado.webp"
+            alt="Salón Dorado 2do piso Hotel Zuhe Paipa"
+            width="640"
+            height="420"
+            loading="lazy"
+            decoding="async"
+            style="height: 210px; width: 100%; object-fit: cover;"
+          />
+          <div style="padding: 1.5rem;">
+            <span class="badge">2do Piso • 108 m²</span>
+            <h2 style="font-size: 1.45rem; margin-bottom: 0.5rem;">Salón Dorado</h2>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              Espacio acogedor con sonido estéreo, proyector, pantalla gigante, 2 micrófonos y cortinas ajustables. Capacidad: Teatro 80 | Banquetes 50 | En U 25 personas.
+            </p>
+          </div>
+        </article>
+
+        <article style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;">
+          <img
+            src="/images/coworking-zuhe.webp"
+            alt="Coworking Bleisure Hotel Zuhe Paipa"
+            width="640"
+            height="420"
+            loading="lazy"
+            decoding="async"
+            style="height: 210px; width: 100%; object-fit: cover;"
+          />
+          <div style="padding: 1.5rem;">
+            <span class="badge">Concepto Bleisure</span>
+            <h2 style="font-size: 1.45rem; margin-bottom: 0.5rem;">Coworking Zuhe</h2>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">
+              Entorno colaborativo y productivo para emprendedores, nómadas digitales y equipos de trabajo con Wi-Fi de alta velocidad y estación de café.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 2rem; align-items: start;">
+        <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem;">
+          <h2 style="font-size: 1.55rem; margin-bottom: 1rem;">Solicita tu cotización empresarial o social</h2>
+          <form id="evento-form" data-whatsapp={HOTEL_CONFIG.whatsapp} style="display: grid; gap: 1rem;">
+            <input
+              type="text"
+              id="ev-nombre"
+              placeholder="Tu nombre o empresa"
+              required
+              style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text-main); padding: 0.75rem; border-radius: 8px;"
+            />
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem;">
+              <input
+                type="date"
+                id="ev-fecha"
+                required
+                style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text-main); padding: 0.75rem; border-radius: 8px; color-scheme: light;"
+              />
+              <input
+                type="number"
+                id="ev-personas"
+                placeholder="Cantidad de asistentes"
+                required
+                style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text-main); padding: 0.75rem; border-radius: 8px;"
+              />
+            </div>
+            <select
+              id="ev-tipo"
+              style="background: var(--bg-input); border: 1px solid var(--border); color: var(--text-main); padding: 0.75rem; border-radius: 8px;"
+            >
+              <option value="Salón Zaque (hasta 220 personas)">Salón Zaque (hasta 220 personas)</option>
+              <option value="Salón Dorado (hasta 80 personas)">Salón Dorado (hasta 80 personas)</option>
+              <option value="Coworking Zuhe">Coworking Zuhe</option>
+              <option value="Evento + Alojamiento Grupal">Evento + Alojamiento Grupal</option>
+            </select>
+            <button type="submit" class="btn btn-primary" style="justify-self: flex-start;">Enviar Cotización por WhatsApp</button>
+          </form>
+        </div>
+
+        <div style="background: var(--bg-section); border: 1px solid var(--border); border-radius: 16px; padding: 2rem;">
+          <h3 style="font-size: 1.4rem; margin-bottom: 0.75rem;">Solución integral para tu evento en Paipa</h3>
+          <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.25rem;">
+            Integra tu congreso, capacitación o boda con el alojamiento de hasta 45 habitaciones y el catering gastronómico de nuestro Restaurante Nemqueteba.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+            <a href="/habitaciones" class="btn btn-outline">Ver 45 Habitaciones</a>
+            <a href="/restaurante-paipa" class="btn btn-outline">Ver Catering y Restaurante</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const evForm = document.getElementById('evento-form') as HTMLFormElement;
+    evForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const wa = evForm.dataset.whatsapp;
+      const nombre = (document.getElementById('ev-nombre') as HTMLInputElement).value;
+      const fecha = (document.getElementById('ev-fecha') as HTMLInputElement).value;
+      const personas = (document.getElementById('ev-personas') as HTMLInputElement).value;
+      const tipo = (document.getElementById('ev-tipo') as HTMLSelectElement).value;
+
+      const msg = `Hola Hotel Zuhe, deseo cotizar un espacio para evento:\n- Nombre/Empresa: ${nombre}\n- Espacio/Modalidad: ${tipo}\n- Fecha estimada: ${fecha}\n- Asistentes: ${personas}`;
+      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    });
+  </script>
+</Layout>

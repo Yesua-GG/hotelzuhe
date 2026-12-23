@@ -1,0 +1,160 @@
+---
+import { HOTEL_CONFIG } from '../data/hotel';
+
+interface Props {
+  roomTypeId?: string;
+  compact?: boolean;
+  lang?: 'es' | 'en';
+}
+
+const { roomTypeId = "", compact = false, lang = "es" } = Astro.props;
+const isEn = lang === "en";
+const bookingUrl = isEn
+  ? HOTEL_CONFIG.cloudbedsBookingUrl.replace('/es/reservation/', '/en/reservation/')
+  : HOTEL_CONFIG.cloudbedsBookingUrl;
+---
+
+<form
+  class={`cloudbeds-search-form ${compact ? 'is-compact' : ''}`}
+  data-base-url={bookingUrl}
+  data-room-type={roomTypeId}
+>
+  <div class="cb-field">
+    <label>{isEn ? 'CHECK-IN' : 'FECHA LLEGADA'}</label>
+    <input type="date" name="checkin" required />
+  </div>
+
+  <div class="cb-field">
+    <label>{isEn ? 'CHECK-OUT' : 'FECHA SALIDA'}</label>
+    <input type="date" name="checkout" required />
+  </div>
+
+  <div class="cb-field">
+    <label>{isEn ? 'ADULTS' : 'ADULTOS'}</label>
+    <select name="adults">
+      <option value="1">{isEn ? '1 Adult' : '1 Adulto'}</option>
+      <option value="2" selected>{isEn ? '2 Adults' : '2 Adultos'}</option>
+      <option value="3">{isEn ? '3 Adults' : '3 Adultos'}</option>
+      <option value="4">{isEn ? '4 Adults' : '4 Adultos'}</option>
+    </select>
+  </div>
+
+  <div class="cb-field">
+    <label>{isEn ? 'CHILDREN' : 'NIÑOS'}</label>
+    <select name="kids">
+      <option value="0" selected>{isEn ? '0 Children' : '0 Niños'}</option>
+      <option value="1">{isEn ? '1 Child' : '1 Niño'}</option>
+      <option value="2">{isEn ? '2 Children' : '2 Niños'}</option>
+      <option value="3">{isEn ? '3 Children' : '3 Niños'}</option>
+    </select>
+  </div>
+
+  <button type="submit" class="btn btn-primary cb-submit">
+    {isEn ? 'Check Availability' : 'Ver Disponibilidad'}
+  </button>
+</form>
+
+<style>
+  .cloudbeds-search-form {
+    background: #ffffff;
+    border: 1px solid rgba(108, 5, 32, 0.16);
+    border-radius: 14px;
+    padding: 1.35rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    align-items: end;
+    box-shadow: 0 14px 36px rgba(42, 31, 22, 0.12);
+  }
+  .cloudbeds-search-form.is-compact {
+    padding: 1rem;
+  }
+  .cb-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+  .cb-field label {
+    font-size: 0.78rem;
+    color: #6c0520;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+  .cb-field input,
+  .cb-field select {
+    width: 100%;
+    min-width: 0;
+    background: #faf7ec;
+    border: 1px solid rgba(108, 5, 32, 0.2);
+    color: #2a1f16;
+    padding: 0.65rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color-scheme: light;
+  }
+  .cb-submit {
+    height: 44px;
+    width: 100%;
+  }
+  @media (max-width: 640px) {
+    .cloudbeds-search-form {
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      padding: 1rem;
+    }
+    .cb-field input,
+    .cb-field select {
+      font-size: 16px;
+      padding: 0.6rem 0.5rem;
+    }
+    .cb-submit {
+      grid-column: 1 / -1;
+      height: 46px;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll('.cloudbeds-search-form').forEach((formEl) => {
+    const form = formEl as HTMLFormElement;
+    const checkinInput = form.querySelector('input[name="checkin"]') as HTMLInputElement;
+    const checkoutInput = form.querySelector('input[name="checkout"]') as HTMLInputElement;
+
+    const hoy = new Date();
+    const manana = new Date(hoy);
+    manana.setDate(hoy.getDate() + 1);
+
+    const fmt = (d: Date) => d.toISOString().split('T')[0];
+    checkinInput.min = fmt(hoy);
+    checkinInput.value = fmt(hoy);
+    checkoutInput.min = fmt(manana);
+    checkoutInput.value = fmt(manana);
+
+    checkinInput.addEventListener('change', () => {
+      const selected = new Date(checkinInput.value);
+      const next = new Date(selected);
+      next.setDate(selected.getDate() + 1);
+      checkoutInput.min = fmt(next);
+      if (checkoutInput.value <= checkinInput.value) {
+        checkoutInput.value = fmt(next);
+      }
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const baseUrl = form.dataset.baseUrl || "";
+      const roomType = (form.dataset.roomType || "").trim();
+      const checkin = checkinInput.value;
+      const checkout = checkoutInput.value;
+      const adults = (form.querySelector('select[name="adults"]') as HTMLSelectElement).value;
+      const kids = (form.querySelector('select[name="kids"]') as HTMLSelectElement).value;
+
+      let url = `${baseUrl}#checkin=${checkin}&checkout=${checkout}&adults=${adults}&kids=${kids}`;
+      if (roomType) {
+        url += `&room_type=${encodeURIComponent(roomType)}`;
+      }
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+  });
+</script>

@@ -1,0 +1,207 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import BuscadorCloudbeds from '../../components/BuscadorCloudbeds.astro';
+import Icon from '../../components/Icon.astro';
+import { HOTEL_CONFIG } from '../../data/hotel';
+
+const enRooms = [
+  {
+    slug: 'standard',
+    name: 'Standard Room',
+    capacity: 'Max. 2 Guests',
+    area: '15 m²',
+    desc: 'Cozy city-view room with private bathroom, hot water, flat-screen cable TV, work desk, safe box, high-speed Wi-Fi, wheelchair accessibility, and elevator access.',
+    img: '/images/hab-estandar.webp'
+  },
+  {
+    slug: 'twin',
+    name: 'Twin Room',
+    capacity: 'Max. 2 Guests',
+    area: '13 m²',
+    desc: 'Two comfortable single beds, city view, private bathroom, desk, safe box, wheelchair accessibility, and elevator access in downtown Paipa.',
+    img: '/images/hab-twin.webp'
+  },
+  {
+    slug: 'triple',
+    name: 'Triple Room',
+    capacity: 'Max. 3 Guests',
+    area: '17 m²',
+    desc: 'Three single beds with city view, private bathroom, flat-screen TV, desk, safe box, high-speed Wi-Fi, and elevator access.',
+    img: '/images/hab-triple.webp'
+  },
+  {
+    slug: 'family',
+    name: 'Family Room',
+    capacity: 'Up to 5 Guests',
+    area: '17 m²',
+    desc: 'Designed for families traveling through Boyacá, featuring one double bed and two single beds, private bathroom, desk, safe box, and elevator access.',
+    img: '/images/hab-familiar.webp'
+  },
+  {
+    slug: 'executive',
+    name: 'Executive Bleisure Room',
+    capacity: 'Max. 3 Guests',
+    area: '17 m²',
+    desc: 'Ideal for business and leisure travelers with ergonomic workspace, high-speed Wi-Fi, double and single bed, and coworking access.',
+    img: '/images/hab-ejecutiva.webp'
+  },
+  {
+    slug: 'zuhe-suite',
+    name: 'Zuhe Suite with Private Jacuzzi',
+    capacity: 'Max. 2 Guests',
+    area: '37 m²',
+    desc: 'Our signature romantic suite featuring a King Size bed, separate living room, private jacuzzi, city views, and elevator access.',
+    img: '/images/hab-suite.webp'
+  }
+];
+
+const enFaqs = [
+  {
+    q: 'Does Hotel Zuhe in downtown Paipa have an elevator?',
+    a: 'Yes. Hotel Zuhe provides elevator access to all 45 rooms across every floor, plus wheelchair-accessible rooms.'
+  },
+  {
+    q: 'Is Hotel Zuhe pet friendly?',
+    a: 'Yes, we are a pet-friendly hotel in Paipa. Please contact our 24/7 front desk via WhatsApp prior to arrival to coordinate your pet stay.'
+  },
+  {
+    q: 'Are breakfast and parking included in direct bookings?',
+    a: 'Yes. Every stay includes breakfast at Nemqueteba Restaurant (traditional Boyacá cazuela or American breakfast), high-speed Wi-Fi, and complimentary private parking.'
+  },
+  {
+    q: 'How close is the hotel to Lake Sochagota and Paipa Hot Springs?',
+    a: 'Located at Calle 25 # 18-32 in downtown Paipa, Hotel Zuhe is just minutes away from Lake Sochagota and Paipa thermal hot springs.'
+  }
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": enFaqs.map((f) => ({
+    "@type": "Question",
+    "name": f.q,
+    "acceptedAnswer": { "@type": "Answer", "text": f.a }
+  }))
+};
+
+const enBookingUrl = HOTEL_CONFIG.cloudbedsBookingUrl.replace('/es/reservation/', '/en/reservation/');
+---
+
+<Layout
+  title="Hotel Zuhe in Paipa, Boyacá, Colombia | Official Website"
+  description="Book direct at Hotel Zuhe in downtown Paipa, Colombia. 45 rooms with elevator access, Zuhe Spa, Nemqueteba Restaurant, Coworking, and easy access to Paipa Hot Springs."
+  canonicalPath="/en/"
+  lang="en"
+  preloadHero={true}
+  alternates={{ es: '/', en: '/en/' }}
+  breadcrumbs={[
+    { name: 'Home', url: '/en/' }
+  ]}
+  extraSchemas={[faqSchema]}
+>
+  <section class="hero-section" style="position: relative; padding: 4.5rem 0 3.75rem; background: linear-gradient(180deg, rgba(250, 247, 236, 0.08) 0%, rgba(250, 247, 236, 0.55) 100%), url('/images/hero-hotel-zuhe.webp') center 25%/cover no-repeat;">
+    <div class="container">
+      <div class="hero-card" style="background: rgba(255, 253, 248, 0.93); backdrop-filter: blur(8px); border: 1px solid rgba(209, 159, 78, 0.45); border-radius: 20px; padding: clamp(1.75rem, 4vw, 2.75rem); box-shadow: 0 22px 50px rgba(42, 31, 22, 0.18);">
+        <span class="badge">3-Star Hotel • Paipa, Boyacá, Colombia • Pet Friendly</span>
+        <h1 style="font-size: clamp(2.1rem, 4.5vw, 3.35rem); line-height: 1.12; max-width: 840px; margin-bottom: 0.9rem; color: #6c0520;">
+          Hotel Zuhe in Paipa: <span style="color: #9e6c16;">Energizing Experiences</span>
+        </h1>
+        <p style="font-size: 1.08rem; color: var(--text-muted); max-width: 720px; margin-bottom: 2rem;">
+          45 comfortable rooms in the heart of Paipa with elevator access to all floors, included breakfast at Nemqueteba Restaurant, Bioquantum Spa, and Sustainable 3C Tourism.
+        </p>
+        <BuscadorCloudbeds lang="en" />
+      </div>
+    </div>
+  </section>
+
+  <section style="background: var(--bg-section); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 1.65rem 0;">
+    <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.15rem;">
+      <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
+        <span style="color: var(--primary-light); display: inline-flex; margin-top: 3px;"><Icon name="shield-check" size={20} /></span>
+        <div>
+          <strong style="display: block; font-size: 0.95rem;">Best Direct Rate</strong>
+          <span style="font-size: 0.84rem; color: var(--text-muted);">No OTA markups or hidden commissions.</span>
+        </div>
+      </div>
+      <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
+        <span style="color: var(--primary-light); display: inline-flex; margin-top: 3px;"><Icon name="utensils" size={20} /></span>
+        <div>
+          <strong style="display: block; font-size: 0.95rem;">Breakfast Included</strong>
+          <span style="font-size: 0.84rem; color: var(--text-muted);">Traditional Boyacá or American breakfast daily.</span>
+        </div>
+      </div>
+      <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
+        <span style="color: var(--primary-light); display: inline-flex; margin-top: 3px;"><Icon name="check-circle" size={20} /></span>
+        <div>
+          <strong style="display: block; font-size: 0.95rem;">Free Private Parking</strong>
+          <span style="font-size: 0.84rem; color: var(--text-muted);">Complimentary parking and high-speed Wi-Fi.</span>
+        </div>
+      </div>
+      <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
+        <span style="color: var(--primary-light); display: inline-flex; margin-top: 3px;"><Icon name="clock" size={20} /></span>
+        <div>
+          <strong style="display: block; font-size: 0.95rem;">24/7 Front Desk</strong>
+          <span style="font-size: 0.84rem; color: var(--text-muted);">Instant Cloudbeds confirmation &amp; WhatsApp support.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <span class="badge">Downtown Paipa Accommodations</span>
+      <h2 class="section-title">6 Room Categories &amp; Zuhe Suite</h2>
+      <p class="section-subtitle">
+        Every stay includes breakfast, high-speed Wi-Fi, hot water private bathroom, elevator access, and free parking.
+      </p>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.75rem;">
+        {enRooms.map((room) => (
+          <article style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;">
+            <img
+              src={room.img}
+              alt={`${room.name} - Hotel Zuhe Paipa`}
+              width="640"
+              height="420"
+              loading="lazy"
+              decoding="async"
+              style="height: 220px; width: 100%; object-fit: cover;"
+            />
+            <div style="padding: 1.5rem; display: flex; flex-direction: column; flex: 1;">
+              <div style="display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--primary-light); font-weight: 600; margin-bottom: 0.4rem;">
+                <span>{room.capacity}</span>
+                <span>{room.area}</span>
+              </div>
+              <h3 style="font-size: 1.4rem; margin-bottom: 0.5rem;">{room.name}</h3>
+              <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.25rem; flex: 1;">{room.desc}</p>
+              <div style="display: flex; gap: 0.6rem;">
+                <a href={`/en/rooms#${room.slug}`} class="btn btn-outline" style="padding: 0.5rem 0.95rem; font-size: 0.85rem;">Details</a>
+                <a href={enBookingUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">Book Now</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background: var(--bg-section); border-top: 1px solid var(--border);">
+    <div class="container" style="max-width: 880px;">
+      <span class="badge">Frequently Asked Questions</span>
+      <h2 class="section-title">Everything You Need to Know Before Arriving in Paipa</h2>
+      <div style="display: flex; flex-direction: column; gap: 0.9rem; margin-top: 1.75rem;">
+        {enFaqs.map((item) => (
+          <details class="faq-item" style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 1.15rem 1.35rem;">
+            <summary style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-weight: 600; font-size: 1.02rem; color: var(--text-main);">
+              <span>{item.q}</span>
+              <span class="faq-chevron" style="color: var(--primary-light); display: inline-flex;">
+                <Icon name="chevron-down" size={18} />
+              </span>
+            </summary>
+            <p style="color: var(--text-muted); margin-top: 0.85rem; font-size: 0.95rem; line-height: 1.6;">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

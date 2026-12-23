@@ -1,0 +1,541 @@
+---
+import { HOTEL_CONFIG } from '../data/hotel';
+import Icon from '../components/Icon.astro';
+
+interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  preloadHero?: boolean;
+  breadcrumbs?: BreadcrumbItem[];
+  extraSchemas?: Record<string, unknown>[];
+  lang?: 'es' | 'en';
+  alternates?: { es: string; en: string };
+}
+
+const {
+  title,
+  description,
+  canonicalPath = "/",
+  ogImage = "/images/hero-hotel-zuhe.webp",
+  preloadHero = false,
+  breadcrumbs = [],
+  extraSchemas = [],
+  lang = "es",
+  alternates
+} = Astro.props;
+
+const isEn = lang === "en";
+const bookingUrl = isEn
+  ? HOTEL_CONFIG.cloudbedsBookingUrl.replace('/es/reservation/', '/en/reservation/')
+  : HOTEL_CONFIG.cloudbedsBookingUrl;
+const esSwitchUrl = alternates?.es || '/';
+const enSwitchUrl = alternates?.en || '/en/';
+
+const canonicalURL = new URL(canonicalPath, Astro.site);
+const ogImageURL = new URL(ogImage, Astro.site);
+const logoURL = new URL('/images/logo-zuhe.png', Astro.site);
+
+// Datos Estructurados Schema.org (JSON-LD) para SEO Hotelero Local
+const hotelSchema = {
+  "@context": "https://schema.org",
+  "@type": "Hotel",
+  "name": HOTEL_CONFIG.nombre,
+  "description": description,
+  "url": canonicalURL.toString(),
+  "logo": logoURL.toString(),
+  "image": ogImageURL.toString(),
+  "telephone": HOTEL_CONFIG.telefono,
+  "email": HOTEL_CONFIG.email,
+  "priceRange": "$$",
+  "currenciesAccepted": "COP",
+  "numberOfRooms": HOTEL_CONFIG.numeroHabitaciones,
+  "petsAllowed": true,
+  "checkinTime": HOTEL_CONFIG.checkinTime,
+  "checkoutTime": HOTEL_CONFIG.checkoutTime,
+  "hasMap": HOTEL_CONFIG.googleMapsUrl,
+  "starRating": {
+    "@type": "Rating",
+    "ratingValue": "3"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": HOTEL_CONFIG.direccion,
+    "addressLocality": "Paipa",
+    "addressRegion": "Boyacá",
+    "addressCountry": "CO"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": HOTEL_CONFIG.coordenadas.lat,
+    "longitude": HOTEL_CONFIG.coordenadas.lng
+  },
+  "sameAs": [
+    HOTEL_CONFIG.redes.facebook,
+    HOTEL_CONFIG.redes.instagram,
+    HOTEL_CONFIG.redes.youtube
+  ],
+  "amenityFeature": [
+    { "@type": "LocationFeatureSpecification", "name": "Ascensor", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Pet Friendly", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Spa Zuhe", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Restaurante Nemqueteba", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Salones de Eventos Zaque y Dorado", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Coworking Zuhe", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "WiFi de Alta Velocidad", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Parqueadero Gratuito", "value": true }
+  ]
+};
+
+const breadcrumbSchema = breadcrumbs.length > 0
+  ? {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": breadcrumbs.map((item, idx) => ({
+        "@type": "ListItem",
+        "position": idx + 1,
+        "name": item.name,
+        "item": new URL(item.url, Astro.site).toString()
+      }))
+    }
+  : null;
+
+const allSchemas = [
+  hotelSchema,
+  ...(breadcrumbSchema ? [breadcrumbSchema] : []),
+  ...extraSchemas
+];
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    {alternates && (
+      <>
+        <link rel="alternate" hreflang="es" href={new URL(alternates.es, Astro.site)} />
+        <link rel="alternate" hreflang="en" href={new URL(alternates.en, Astro.site)} />
+        <link rel="alternate" hreflang="x-default" href={new URL(alternates.es, Astro.site)} />
+      </>
+    )}
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="icon" href="/images/favicon-zuhe.png" />
+
+    {preloadHero && (
+      <link rel="preload" as="image" href="/images/hero-hotel-zuhe.webp" type="image/webp" fetchpriority="high" />
+    )}
+
+    <!-- Tipografía oficial Hotel Zuhe -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=DM+Serif+Display:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Open Graph / Redes Sociales -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hotel Zuhe Paipa" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={ogImageURL} />
+    <meta property="og:image:alt" content="Hotel Zuhe en Paipa, Boyacá" />
+    <meta property="og:locale" content={isEn ? "en_US" : "es_CO"} />
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
+
+    <!-- Schema.org JSON-LD -->
+    {allSchemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+
+    <style is:global>
+      :root {
+        --bg-dark: #faf7ec;
+        --bg-section: #f2ead8;
+        --bg-card: #ffffff;
+        --bg-input: #faf7ec;
+        --primary: #6c0520;
+        --primary-light: #9e6c16;
+        --accent: #6c0520;
+        --gold: #a6741b;
+        --gold-bright: #e3c264;
+        --bronze: #5b3700;
+        --text-main: #2a1f16;
+        --text-muted: #5f5042;
+        --border: rgba(108, 5, 32, 0.14);
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html {
+        scroll-behavior: smooth;
+        font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        background: var(--bg-dark);
+        color: var(--text-main);
+        overflow-x: clip;
+      }
+      body { line-height: 1.6; overflow-x: clip; }
+      h1, h2, h3, .font-serif {
+        font-family: 'DM Serif Display', Georgia, serif;
+        font-weight: 400;
+        letter-spacing: 0.01em;
+        color: var(--primary);
+      }
+      a { color: inherit; text-decoration: none; }
+      img { max-width: 100%; display: block; }
+      article { box-shadow: 0 8px 24px rgba(42, 31, 22, 0.06); }
+      .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 1.25rem; }
+      .section { padding: 4.5rem 0; }
+      .section-title { font-size: clamp(1.85rem, 3.2vw, 2.55rem); margin-bottom: 0.75rem; color: var(--primary); line-height: 1.18; }
+      .section-subtitle { color: var(--text-muted); max-width: 680px; margin-bottom: 2.5rem; font-size: 1.05rem; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+        padding: 0.75rem 1.5rem; border-radius: 50px; font-weight: 700; cursor: pointer;
+        border: none; transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease, background 0.15s ease; font-size: 0.95rem;
+      }
+      .btn:hover { transform: translateY(-1px); opacity: 0.96; }
+      .btn-primary {
+        background: #6c0520;
+        color: #ffffff;
+        box-shadow: 0 6px 18px rgba(108, 5, 32, 0.24);
+      }
+      .btn-primary:hover { background: #850828; }
+      .btn-outline { background: #ffffff; border: 1px solid rgba(108, 5, 32, 0.28); color: #6c0520; }
+      .btn-outline:hover { border-color: #6c0520; background: #faf7ec; color: #6c0520; }
+      .badge {
+        display: inline-block; padding: 0.3rem 0.85rem; border-radius: 999px;
+        font-size: 0.8rem; font-weight: 600; background: rgba(209, 159, 78, 0.18);
+        color: #6c0520; border: 1px solid rgba(209, 159, 78, 0.48); margin-bottom: 0.85rem;
+      }
+      .top-bar {
+        background: #6c0520;
+        color: #fbf8f3;
+        font-size: 0.82rem;
+        padding: 0.42rem 0;
+      }
+      .top-bar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .site-header-inner {
+        display: flex; align-items: center; justify-content: space-between;
+        min-height: 74px; gap: 1rem; flex-wrap: wrap; padding: 0.5rem 0;
+      }
+      .site-nav {
+        display: flex; gap: 1.2rem; align-items: center; font-size: 0.92rem; flex-wrap: wrap; color: #2a1f16; font-weight: 500;
+      }
+      .site-nav a:not(.btn):hover { color: #6c0520; }
+      details.faq-item summary { list-style: none; cursor: pointer; }
+      details.faq-item summary::-webkit-details-marker { display: none; }
+      details.faq-item[open] .faq-chevron { transform: rotate(180deg); }
+      .faq-chevron { transition: transform 0.2s ease; }
+      .mobile-sticky-bar { display: none; }
+      .mobile-controls { display: none; align-items: center; gap: 0.5rem; }
+      .mobile-menu-btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 42px; height: 42px; border-radius: 10px;
+        background: #ffffff; border: 1px solid rgba(108, 5, 32, 0.25);
+        color: #6c0520; cursor: pointer;
+      }
+      .mobile-drawer {
+        display: none;
+        background: #faf7ec;
+        border-top: 1px solid var(--border);
+        border-bottom: 2px solid #d19f4e;
+        padding: 1rem 1.25rem 1.35rem;
+        box-shadow: 0 18px 36px rgba(42, 31, 22, 0.16);
+      }
+      .mobile-drawer.is-open { display: block; }
+      .mobile-drawer-links {
+        display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 1rem;
+      }
+      .mobile-drawer-links a {
+        padding: 0.7rem 0.5rem;
+        border-bottom: 1px solid rgba(108, 5, 32, 0.1);
+        font-weight: 600;
+        color: #2a1f16;
+        font-size: 1rem;
+      }
+      @media (max-width: 900px) {
+        .site-nav { display: none !important; }
+        .mobile-controls { display: inline-flex; }
+      }
+      @media (max-width: 720px) {
+        body { padding-bottom: 76px; }
+        .top-bar-address { display: none; }
+        .desktop-wa-btn { display: none !important; }
+        .mobile-sticky-bar {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 0.65rem;
+          position: fixed;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          z-index: 70;
+          padding: 0.65rem 0.9rem;
+          background: rgba(250, 247, 236, 0.97);
+          backdrop-filter: blur(10px);
+          border-top: 1px solid rgba(108, 5, 32, 0.15);
+        }
+      }
+      @media (max-width: 640px) {
+        .container { padding: 0 1rem; }
+        .section { padding: 2.75rem 0; }
+        .section-subtitle { margin-bottom: 1.75rem; font-size: 0.98rem; }
+        .site-header-inner { min-height: 62px; }
+        .site-logo-img { height: 38px !important; }
+        .hero-section { padding: 1.75rem 0 2rem !important; }
+        .hero-card { padding: 1.25rem !important; border-radius: 16px !important; }
+        input, select, button { font-size: 16px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top-bar">
+      <div class="container top-bar-inner">
+        <div style="display: flex; align-items: center; gap: 0.9rem;">
+          <a href={HOTEL_CONFIG.redes.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook Hotel Zuhe" style="display: inline-flex; opacity: 0.92;"><Icon name="facebook" size={15} /></a>
+          <a href={HOTEL_CONFIG.redes.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram Hotel Zuhe" style="display: inline-flex; opacity: 0.92;"><Icon name="instagram" size={15} /></a>
+          <a href={HOTEL_CONFIG.redes.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube Hotel Zuhe" style="display: inline-flex; opacity: 0.92;"><Icon name="youtube" size={15} /></a>
+          <a href={`https://wa.me/${HOTEL_CONFIG.whatsapp}`} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Hotel Zuhe" style="display: inline-flex; opacity: 0.92;"><Icon name="whatsapp" size={15} /></a>
+        </div>
+        <div style="display: flex; align-items: center; gap: 1.25rem;">
+          <span class="top-bar-address" style="display: inline-flex; align-items: center; gap: 0.35rem; opacity: 0.95;">
+            <Icon name="map-pin" size={14} /> {HOTEL_CONFIG.direccion}
+          </span>
+          <a href={`tel:${HOTEL_CONFIG.telefono.replace(/\s+/g, '')}`} style="display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600;">
+            <Icon name="phone" size={14} /> {HOTEL_CONFIG.telefono}
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <header style="position: sticky; top: 0; z-index: 50; background: rgba(250, 247, 236, 0.96); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);">
+      <div class="container site-header-inner">
+        <a href={isEn ? "/en/" : "/"} aria-label="Hotel Zuhe" style="display: inline-flex; align-items: center;">
+          <img src="/images/logo-zuhe.png" alt="Hotel Zuhe Paipa" width="150" height="48" class="site-logo-img" style="height: 48px; width: auto;" />
+        </a>
+        <nav aria-label={isEn ? "Main Navigation" : "Navegación Principal"} class="site-nav">
+          {isEn ? (
+            <>
+              <a href="/en/">Home</a>
+              <a href="/en/rooms">Rooms</a>
+              <a href="/spa-paipa">Spa</a>
+              <a href="/restaurante-paipa">Restaurant</a>
+              <a href="/galeria">Gallery</a>
+            </>
+          ) : (
+            <>
+              <a href="/planes-paipa">Planes</a>
+              <a href="/habitaciones">Habitaciones</a>
+              <a href="/spa-paipa">Spa</a>
+              <a href="/restaurante-paipa">Restaurante</a>
+              <a href="/salon-eventos-paipa">Eventos</a>
+              <a href="/blog">Blog</a>
+            </>
+          )}
+          <span style="display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid var(--border); border-radius: 999px; padding: 0.25rem 0.65rem; font-size: 0.8rem;">
+            <a href={esSwitchUrl} style={!isEn ? "color: var(--primary-light); font-weight: 700;" : "color: var(--text-muted);"}>ES</a>
+            <span style="color: var(--border);">|</span>
+            <a href={enSwitchUrl} style={isEn ? "color: var(--primary-light); font-weight: 700;" : "color: var(--text-muted);"}>EN</a>
+          </span>
+          <a href={bookingUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 0.6rem 1.25rem; font-size: 0.9rem;">
+            {isEn ? "Book Now" : "Reservar Ahora"}
+          </a>
+        </nav>
+
+        <div class="mobile-controls">
+          <span style="display: inline-flex; align-items: center; gap: 0.3rem; border: 1px solid var(--border); border-radius: 999px; padding: 0.25rem 0.55rem; font-size: 0.78rem; background: #ffffff;">
+            <a href={esSwitchUrl} style={!isEn ? "color: #6c0520; font-weight: 700;" : "color: var(--text-muted);"}>ES</a>
+            <span style="color: var(--border);">|</span>
+            <a href={enSwitchUrl} style={isEn ? "color: #6c0520; font-weight: 700;" : "color: var(--text-muted);"}>EN</a>
+          </span>
+          <button
+            type="button"
+            id="mobile-menu-toggle"
+            class="mobile-menu-btn"
+            aria-label={isEn ? "Open menu" : "Abrir menú"}
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <span id="mobile-icon-open" style="display: inline-flex;"><Icon name="menu" size={22} /></span>
+            <span id="mobile-icon-close" style="display: none;"><Icon name="x" size={22} /></span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-drawer" class="mobile-drawer" aria-label={isEn ? "Mobile Navigation" : "Navegación Móvil"}>
+        <div class="mobile-drawer-links">
+          {isEn ? (
+            <>
+              <a href="/en/">Home</a>
+              <a href="/en/rooms">Rooms &amp; Zuhe Suite</a>
+              <a href="/planes-paipa">Packages &amp; Offers</a>
+              <a href="/spa-paipa">Zuhe Spa</a>
+              <a href="/restaurante-paipa">Nemqueteba Restaurant</a>
+              <a href="/galeria">Photo Gallery</a>
+            </>
+          ) : (
+            <>
+              <a href="/">Inicio</a>
+              <a href="/planes-paipa">Planes y Escapadas</a>
+              <a href="/habitaciones">Habitaciones y Suite</a>
+              <a href="/spa-paipa">Spa Zuhe</a>
+              <a href="/restaurante-paipa">Restaurante Nemqueteba</a>
+              <a href="/salon-eventos-paipa">Salones y Eventos</a>
+              <a href="/experiencias-paipa">Experiencias en Paipa</a>
+              <a href="/galeria">Galería de Fotos</a>
+              <a href="/blog">Blog</a>
+            </>
+          )}
+        </div>
+        <a href={bookingUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%;">
+          {isEn ? "Book Direct Now" : "Reservar Ahora"}
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer style="background: #4a0416; color: #f5ece0; border-top: 3px solid #d19f4e; padding: 3.5rem 0 2rem; margin-top: 3rem;">
+      <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem;">
+        <div>
+          <span style="background: #faf7ec; padding: 0.32rem 0.8rem; border-radius: 10px; border: 1px solid rgba(209, 159, 78, 0.5); display: inline-flex; align-items: center; margin-bottom: 0.9rem;">
+            <img src="/images/logo-zuhe.png" alt="Hotel Zuhe Paipa" width="136" height="44" loading="lazy" style="height: 38px; width: auto;" />
+          </span>
+          <p style="color: #e6d7c3; font-size: 0.92rem;">
+            {isEn
+              ? "45 comfortable rooms in the heart of Paipa, Boyacá, Colombia. Elevator access to all floors, Zuhe Spa, Nemqueteba Restaurant, Coworking and event halls."
+              : "45 confortables habitaciones en el corazón de Paipa, Boyacá. Edificio con ascensor a todas las habitaciones, Spa Zuhe, Restaurante Nemqueteba, Coworking y salones de eventos."}
+          </p>
+          <p style="color: #e3c264; font-size: 0.85rem; margin-top: 0.75rem;">{HOTEL_CONFIG.rnt} • {isEn ? "Sustainable Tourism 3C" : "Turismo Sostenible 3C"}</p>
+        </div>
+        <div>
+          <h4 style="margin-bottom: 0.75rem; font-size: 1rem; color: #e3c264;">{isEn ? "Explore" : "Explorar"}</h4>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem; color: #e6d7c3; font-size: 0.9rem;">
+            <li><a href={isEn ? "/en/" : "/"}>{isEn ? "Home" : "Inicio"}</a></li>
+            <li><a href="/planes-paipa">{isEn ? "Packages & Offers" : "Planes y Escapadas en Paipa"}</a></li>
+            <li><a href={isEn ? "/en/rooms" : "/habitaciones"}>{isEn ? "Rooms & Zuhe Suite" : "Habitaciones y Suite Zuhe"}</a></li>
+            <li><a href="/spa-paipa">{isEn ? "Zuhe Spa & Wellness" : "Spa Zuhe & Bienestar Biocuántico"}</a></li>
+            <li><a href="/restaurante-paipa">{isEn ? "Nemqueteba Restaurant" : "Restaurante Nemqueteba"}</a></li>
+            <li><a href="/salon-eventos-paipa">{isEn ? "Event Halls & Coworking" : "Salones Zaque, Dorado & Coworking"}</a></li>
+            <li><a href="/experiencias-paipa">{isEn ? "Paipa Experiences" : "Experiencias y Turismo en Paipa"}</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="/galeria">{isEn ? "Photo Gallery" : "Galería de Fotos"}</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="margin-bottom: 0.75rem; font-size: 1rem; color: #e3c264;">{isEn ? "Direct Contact" : "Contacto Directo"}</h4>
+          <p style="color: #e6d7c3; font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: #e3c264; display: inline-flex;"><Icon name="map-pin" size={16} /></span>
+            <span>{HOTEL_CONFIG.direccion}</span>
+          </p>
+          <p style="color: #e6d7c3; font-size: 0.9rem; margin-top: 0.45rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: #e3c264; display: inline-flex;"><Icon name="phone" size={16} /></span>
+            <span>{HOTEL_CONFIG.telefono} ({isEn ? "24/7 Front Desk" : "Recepción 24/7"})</span>
+          </p>
+          <p style="color: #e6d7c3; font-size: 0.9rem; margin-top: 0.45rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: #e3c264; display: inline-flex;"><Icon name="mail" size={16} /></span>
+            <span>{HOTEL_CONFIG.email}</span>
+          </p>
+          <div style="display: flex; gap: 1rem; margin-top: 1rem; font-size: 0.88rem; color: #e3c264; flex-wrap: wrap;">
+            <a href={HOTEL_CONFIG.redes.facebook} target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 0.35rem;">
+              <Icon name="facebook" size={16} /> Facebook
+            </a>
+            <a href={HOTEL_CONFIG.redes.instagram} target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 0.35rem;">
+              <Icon name="instagram" size={16} /> Instagram
+            </a>
+            <a href={HOTEL_CONFIG.redes.youtube} target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 0.35rem;">
+              <Icon name="youtube" size={16} /> YouTube
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="container" style="border-top: 1px solid rgba(255, 255, 255, 0.16); margin-top: 2rem; padding-top: 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; color: #e6d7c3; font-size: 0.85rem;">
+        <span>© {new Date().getFullYear()} Hotel Zuhe Paipa. {isEn ? "All rights reserved." : "Todos los derechos reservados."}</span>
+        <span style="display: flex; gap: 1rem;">
+          <a href="/privacidad" style="color: #e3c264;">Política de Privacidad</a>
+          <a href="/terminos-y-condiciones" style="color: #e3c264;">Términos y Condiciones</a>
+        </span>
+      </div>
+    </footer>
+
+    <!-- Botón Flotante de WhatsApp (Escritorio) -->
+    <a
+      href={`https://wa.me/${HOTEL_CONFIG.whatsapp}?text=${encodeURIComponent(isEn ? "Hello Hotel Zuhe, I am visiting your website and would like booking information." : "Hola Hotel Zuhe, vengo de la página web y deseo información sobre reservas.")}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Contactar por WhatsApp"
+      class="desktop-wa-btn"
+      style="position: fixed; bottom: 22px; right: 22px; background: #25D366; color: #052e16; font-weight: 700; padding: 0.85rem 1.25rem; border-radius: 999px; box-shadow: 0 10px 25px rgba(0,0,0,0.45); z-index: 60; display: flex; align-items: center; gap: 0.5rem;"
+    >
+      <Icon name="whatsapp" size={20} /> {isEn ? "Direct WhatsApp" : "WhatsApp Directo"}
+    </a>
+
+    <!-- Barra Sticky Móvil de Reserva Directa -->
+    <div class="mobile-sticky-bar" aria-label={isEn ? "Quick booking actions" : "Acciones rápidas de reserva"}>
+      <a
+        href={bookingUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-primary"
+        style="padding: 0.65rem 0.9rem; font-size: 0.88rem; width: 100%;"
+      >
+        <Icon name="calendar" size={16} /> {isEn ? "Book Now" : "Reservar Ahora"}
+      </a>
+      <a
+        href={`https://wa.me/${HOTEL_CONFIG.whatsapp}?text=${encodeURIComponent(isEn ? "Hello Hotel Zuhe, I am visiting your website and would like booking information." : "Hola Hotel Zuhe, vengo de la página web y deseo información sobre reservas.")}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn"
+        style="padding: 0.65rem 0.9rem; font-size: 0.88rem; width: 100%; background: #25D366; color: #052e16;"
+      >
+        <Icon name="whatsapp" size={17} /> WhatsApp
+      </a>
+    </div>
+
+    <script>
+      const menuBtn = document.getElementById('mobile-menu-toggle');
+      const drawer = document.getElementById('mobile-drawer');
+      const iconOpen = document.getElementById('mobile-icon-open');
+      const iconClose = document.getElementById('mobile-icon-close');
+
+      function setMenuOpen(open: boolean) {
+        if (!menuBtn || !drawer || !iconOpen || !iconClose) return;
+        drawer.classList.toggle('is-open', open);
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        iconOpen.style.display = open ? 'none' : 'inline-flex';
+        iconClose.style.display = open ? 'inline-flex' : 'none';
+      }
+
+      menuBtn?.addEventListener('click', () => {
+        const isOpen = drawer?.classList.contains('is-open') ?? false;
+        setMenuOpen(!isOpen);
+      });
+
+      drawer?.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setMenuOpen(false));
+      });
+    </script>
+  </body>
+</html>

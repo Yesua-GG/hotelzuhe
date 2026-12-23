@@ -1,0 +1,97 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { PLANES_OFERTAS, HOTEL_CONFIG } from '../data/hotel';
+
+const offerSchemas = PLANES_OFERTAS.map((plan) => ({
+  "@context": "https://schema.org",
+  "@type": "Offer",
+  "name": plan.titulo,
+  "description": plan.descripcion,
+  "category": plan.categoria,
+  "url": new URL(`/planes-paipa#${plan.slug}`, Astro.site).toString(),
+  "availability": "https://schema.org/InStock",
+  "seller": {
+    "@type": "Hotel",
+    "name": HOTEL_CONFIG.nombre
+  }
+}));
+---
+
+<Layout
+  title="Planes Románticos, Bienestar y Corporativos en Paipa | Hotel Zuhe"
+  description="Reserva planes y escapadas en Hotel Zuhe Paipa: Plan Romántico en Suite con jacuzzi, Bienestar con Terapia Biocuántica, Plan Bleisure y Escapada Familiar Pet Friendly."
+  canonicalPath="/planes-paipa"
+  ogImage="/images/hab-suite.webp"
+  breadcrumbs={[
+    { name: "Inicio", url: "/" },
+    { name: "Planes y Ofertas", url: "/planes-paipa" }
+  ]}
+  extraSchemas={offerSchemas}
+>
+  <section class="section">
+    <div class="container">
+      <span class="badge">Reserva Directa • Planes en Paipa, Boyacá</span>
+      <h1 class="section-title">Planes y Escapadas en Hotel Zuhe Paipa</h1>
+      <p class="section-subtitle">
+        Experiencias diseñadas para parejas, familias con mascotas, viajeros corporativos y escapadas de bienestar con desayuno incluido en Restaurante Nemqueteba.
+      </p>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 2rem;">
+        {PLANES_OFERTAS.map((plan) => (
+          <article id={plan.slug} style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;">
+            <img
+              src={plan.imagen}
+              alt={plan.titulo}
+              width="640"
+              height="420"
+              loading="lazy"
+              decoding="async"
+              style="height: 230px; width: 100%; object-fit: cover;"
+            />
+            <div style="padding: 1.75rem; display: flex; flex-direction: column; flex: 1;">
+              <span class="badge" style="align-self: flex-start;">{plan.categoria}</span>
+              <h2 style="font-size: 1.5rem; margin-bottom: 0.35rem;">{plan.titulo}</h2>
+              <p style="color: var(--primary-light); font-size: 0.9rem; margin-bottom: 0.75rem;">{plan.subtitulo}</p>
+              <p style="color: var(--text-muted); font-size: 0.94rem; margin-bottom: 1.15rem;">{plan.descripcion}</p>
+
+              <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.5rem; flex: 1;">
+                {plan.incluye.map((item) => (
+                  <li style="display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.9rem; color: var(--text-main);">
+                    <span style="color: var(--primary-light); display: inline-flex; margin-top: 2px;">
+                      <Icon name="check" size={15} />
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; border-top: 1px solid var(--border); padding-top: 1.1rem;">
+                {plan.reservaDirecta && (
+                  <a
+                    href={HOTEL_CONFIG.cloudbedsBookingUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-primary"
+                    style="padding: 0.6rem 1.2rem; font-size: 0.88rem;"
+                  >
+                    Reservar en Cloudbeds
+                  </a>
+                )}
+                <a
+                  href={`https://wa.me/${HOTEL_CONFIG.whatsapp}?text=${encodeURIComponent(plan.whatsappText)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-outline"
+                  style="padding: 0.6rem 1.2rem; font-size: 0.88rem;"
+                >
+                  Cotizar por WhatsApp
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

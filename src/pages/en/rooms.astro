@@ -1,0 +1,138 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import BuscadorCloudbeds from '../../components/BuscadorCloudbeds.astro';
+import Icon from '../../components/Icon.astro';
+import { HOTEL_CONFIG } from '../../data/hotel';
+
+const enBookingUrl = HOTEL_CONFIG.cloudbedsBookingUrl.replace('/es/reservation/', '/en/reservation/');
+
+const rooms = [
+  {
+    slug: 'standard',
+    name: 'Standard Room',
+    capacity: 'Max. 2 Guests',
+    bed: '1 Double Bed',
+    area: '15 m²',
+    desc: 'Cozy city-view room with private bathroom, hot water, flat-screen cable TV, desk, safe box, high-speed Wi-Fi, wheelchair accessibility, and elevator access.',
+    amenities: ['Breakfast included', 'High-speed Wi-Fi', 'Elevator access', 'Safe box', 'Work desk'],
+    img: '/images/hab-estandar.webp'
+  },
+  {
+    slug: 'twin',
+    name: 'Twin Room',
+    capacity: 'Max. 2 Guests',
+    bed: '2 Single Beds',
+    area: '13 m²',
+    desc: 'Equipped with two comfortable single beds, city view, private bathroom, cable TV, desk, safe box, wheelchair accessibility, and elevator access.',
+    amenities: ['Breakfast included', 'High-speed Wi-Fi', 'Wheelchair accessible', 'Elevator access'],
+    img: '/images/hab-twin.webp'
+  },
+  {
+    slug: 'triple',
+    name: 'Triple Room',
+    capacity: 'Max. 3 Guests',
+    bed: '3 Single Beds',
+    area: '17 m²',
+    desc: 'Practical and spacious room with three single beds, city view, private bathroom, flat-screen TV, desk, safe box, and elevator access.',
+    amenities: ['Breakfast included', 'High-speed Wi-Fi', 'Flat-screen TV', 'Elevator access'],
+    img: '/images/hab-triple.webp'
+  },
+  {
+    slug: 'family',
+    name: 'Family Room',
+    capacity: 'Up to 5 Guests',
+    bed: '1 Double + 2 Single Beds',
+    area: '17 m²',
+    desc: 'Ideal for families visiting Paipa and Boyacá. Includes private bathroom, cable TV, desk, safe box, pet-friendly option, and elevator access.',
+    amenities: ['Breakfast included', 'Pet Friendly', 'High-speed Wi-Fi', 'Elevator access'],
+    img: '/images/hab-familiar.webp'
+  },
+  {
+    slug: 'executive',
+    name: 'Executive Bleisure Room',
+    capacity: 'Max. 3 Guests',
+    bed: '1 Double + 1 Single Bed',
+    area: '17 m²',
+    desc: 'Designed for remote workers and business travelers with work desk, high-speed Wi-Fi, coworking access, and elevator access.',
+    amenities: ['Breakfast included', 'Work desk', 'Coworking access', 'Elevator access'],
+    img: '/images/hab-ejecutiva.webp'
+  },
+  {
+    slug: 'zuhe-suite',
+    name: 'Zuhe Suite',
+    capacity: 'Max. 2 Guests',
+    bed: '1 King Size Bed',
+    area: '37 m²',
+    desc: 'Our signature romantic suite with city views, separate living room, private jacuzzi, refreshing shower, flat-screen TV, desk, and elevator access.',
+    amenities: ['Private Jacuzzi', 'Separate Living Room', 'Breakfast included', 'Elevator access'],
+    img: '/images/hab-suite.webp'
+  }
+];
+---
+
+<Layout
+  title="Rooms & Zuhe Suite in Paipa, Colombia | Hotel Zuhe"
+  description="Explore 45 comfortable rooms at Hotel Zuhe in Paipa, Boyacá: Standard, Twin, Triple, Family, Executive Bleisure, and Zuhe Suite with private jacuzzi."
+  canonicalPath="/en/rooms"
+  ogImage="/images/hab-suite.webp"
+  lang="en"
+  alternates={{ es: '/habitaciones/', en: '/en/rooms/' }}
+  breadcrumbs={[
+    { name: 'Home', url: '/en/' },
+    { name: 'Rooms', url: '/en/rooms' }
+  ]}
+>
+  <section class="section">
+    <div class="container">
+      <span class="badge">45 Rooms • Elevator Access • Downtown Paipa</span>
+      <h1 class="section-title">Rooms &amp; Suite at Hotel Zuhe Paipa</h1>
+      <p class="section-subtitle">
+        Check real-time availability directly with our Cloudbeds booking engine. Every stay includes breakfast and complimentary private parking.
+      </p>
+
+      <div style="margin-bottom: 3rem;">
+        <BuscadorCloudbeds lang="en" />
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 2.5rem;">
+        {rooms.map((room) => (
+          <article id={room.slug} style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));">
+            <img
+              src={room.img}
+              alt={room.name}
+              width="640"
+              height="420"
+              loading="lazy"
+              decoding="async"
+              style="height: 100%; min-height: 270px; width: 100%; object-fit: cover;"
+            />
+            <div style="padding: 2rem;">
+              <span style="color: var(--primary-light); font-size: 0.88rem; font-weight: 600;">{room.capacity} • {room.bed} • {room.area}</span>
+              <h2 style="font-size: 1.75rem; margin: 0.35rem 0 0.75rem;">{room.name}</h2>
+              <p style="color: var(--text-muted); margin-bottom: 1.25rem;">{room.desc}</p>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem;">
+                {room.amenities.map((a) => (
+                  <span style="background: rgba(209, 159, 78, 0.1); border: 1px solid rgba(209, 159, 78, 0.22); padding: 0.3rem 0.7rem; border-radius: 6px; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 0.35rem;">
+                    <span style="color: var(--primary-light); display: inline-flex;"><Icon name="check" size={14} /></span>
+                    <span>{a}</span>
+                  </span>
+                ))}
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+                <a href={enBookingUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">Book Online</a>
+                <a
+                  href={`https://wa.me/${HOTEL_CONFIG.whatsapp}?text=${encodeURIComponent(`Hello Hotel Zuhe, I would like to check availability for ${room.name}.`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-outline"
+                >
+                  Ask via WhatsApp
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

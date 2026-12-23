@@ -1,0 +1,110 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { BLOG_POSTS, type BlogPost } from '../../data/blog';
+import { HOTEL_CONFIG } from '../../data/hotel';
+
+export function getStaticPaths() {
+  return BLOG_POSTS.map((post) => ({
+    params: { slug: post.slug },
+    props: { post }
+  }));
+}
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+const relacionados = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.titulo,
+  "description": post.descripcion,
+  "image": new URL(post.imagen, Astro.site).toString(),
+  "mainEntityOfPage": new URL(`/blog/${post.slug}`, Astro.site).toString(),
+  "author": {
+    "@type": "Organization",
+    "name": HOTEL_CONFIG.nombre
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": HOTEL_CONFIG.nombre,
+    "logo": {
+      "@type": "ImageObject",
+      "url": new URL('/images/logo-zuhe.png', Astro.site).toString()
+    }
+  }
+};
+---
+
+<Layout
+  title={`${post.titulo} | Blog Hotel Zuhe Paipa`}
+  description={post.descripcion}
+  canonicalPath={`/blog/${post.slug}`}
+  ogImage={post.imagen}
+  breadcrumbs={[
+    { name: "Inicio", url: "/" },
+    { name: "Blog", url: "/blog" },
+    { name: post.titulo, url: `/blog/${post.slug}` }
+  ]}
+  extraSchemas={[articleSchema]}
+>
+  <article class="section">
+    <div class="container" style="max-width: 820px;">
+      <div style="margin-bottom: 1.25rem; font-size: 0.88rem; color: var(--text-muted);">
+        <a href="/blog" style="color: var(--primary-light);">Blog Hotel Zuhe</a> / <span>{post.categoria}</span>
+      </div>
+
+      <span class="badge">{post.categoria}</span>
+      <h1 class="section-title" style="margin-bottom: 1.5rem;">{post.titulo}</h1>
+
+      <img
+        src={post.imagen}
+        alt={post.titulo}
+        width="820"
+        height="460"
+        decoding="async"
+        style="width: 100%; max-height: 400px; object-fit: cover; border-radius: 16px; border: 1px solid var(--border); margin-bottom: 2rem;"
+      />
+
+      <div style="display: flex; flex-direction: column; gap: 1.15rem; font-size: 1.03rem; line-height: 1.75; color: var(--text-main);">
+        {post.bloques.map((bloque) =>
+          bloque.type === 'h2' ? (
+            <h2 style="font-size: 1.55rem; color: var(--primary-light); margin-top: 1rem;">{bloque.text}</h2>
+          ) : (
+            <p>{bloque.text}</p>
+          )
+        )}
+      </div>
+
+      <div style="margin-top: 3rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem;">
+        <span class="badge">Reserva Directa en Paipa</span>
+        <h2 style="font-size: 1.55rem; margin-bottom: 0.5rem;">¿Planeas visitar Paipa? Hospédate en Hotel Zuhe</h2>
+        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.25rem;">
+          45 habitaciones con ascensor, desayuno incluido en Restaurante Nemqueteba, Spa Zuhe en el 6to piso y ubicación central cerca del Lago Sochagota.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+          <a href={HOTEL_CONFIG.cloudbedsBookingUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Reservar Estadía
+          </a>
+          <a href="/habitaciones" class="btn btn-outline">Ver Habitaciones</a>
+          <a href="/restaurante-paipa" class="btn btn-outline">Restaurante Nemqueteba</a>
+        </div>
+      </div>
+
+      <div style="margin-top: 3rem;">
+        <h3 style="font-size: 1.4rem; margin-bottom: 1.25rem;">Más historias de Paipa y Boyacá</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
+          {relacionados.map((rel) => (
+            <a href={`/blog/${rel.slug}`} style="background: var(--bg-section); border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem; display: block;">
+              <span style="font-size: 0.78rem; color: var(--primary-light); display: block; margin-bottom: 0.35rem;">{rel.categoria}</span>
+              <strong style="font-size: 0.98rem; line-height: 1.35; display: block;">{rel.titulo}</strong>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </article>
+</Layout>

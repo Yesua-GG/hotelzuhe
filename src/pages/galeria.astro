@@ -1,0 +1,154 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { GALERIA_FOTOS, HOTEL_CONFIG } from '../data/hotel';
+
+const categorias = ['Todas', 'Hotel', 'Habitaciones', 'Spa', 'Restaurante', 'Eventos', 'Paipa'];
+---
+
+<Layout
+  title="Galería de Fotos Reales | Hotel Zuhe Paipa, Boyacá"
+  description="Explora las fotografías reales de Hotel Zuhe en Paipa: fachada, Suite Zuhe, habitaciones, Spa 6to piso, Restaurante Nemqueteba, Salones Zaque y Dorado y Lago Sochagota."
+  canonicalPath="/galeria"
+  ogImage="/images/hero-hotel-zuhe.webp"
+  breadcrumbs={[
+    { name: "Inicio", url: "/" },
+    { name: "Galería", url: "/galeria" }
+  ]}
+>
+  <section class="section">
+    <div class="container">
+      <span class="badge">Fotografías Reales • Hotel Zuhe Paipa</span>
+      <h1 class="section-title">Conoce Nuestros Espacios Antes de Llegar</h1>
+      <p class="section-subtitle">
+        Filtra por categoría y haz clic en cualquier fotografía para verla ampliada.
+      </p>
+
+      <div id="galeria-filtros" style="display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2rem;">
+        {categorias.map((cat, index) => (
+          <button
+            type="button"
+            data-filter={cat}
+            class={index === 0 ? 'btn btn-primary filter-btn' : 'btn btn-outline filter-btn'}
+            style="padding: 0.5rem 1.15rem; font-size: 0.88rem;"
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+
+      <div id="galeria-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 1.25rem;">
+        {GALERIA_FOTOS.map((foto) => (
+          <button
+            type="button"
+            class="galeria-card"
+            data-cat={foto.categoria}
+            data-src={foto.src}
+            data-alt={foto.alt}
+            data-title={foto.titulo}
+            style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; text-align: left; cursor: pointer; padding: 0; color: inherit; transition: transform 0.15s ease;"
+          >
+            <img
+              src={foto.src}
+              alt={foto.alt}
+              width="640"
+              height="420"
+              loading="lazy"
+              decoding="async"
+              style="width: 100%; height: 210px; object-fit: cover;"
+            />
+            <div style="padding: 0.9rem 1.1rem; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+              <strong style="font-size: 0.95rem; font-weight: 600;">{foto.titulo}</strong>
+              <span style="font-size: 0.76rem; color: var(--primary-light); background: rgba(209, 159, 78, 0.12); padding: 0.2rem 0.55rem; border-radius: 999px;">
+                {foto.categoria}
+              </span>
+            </div>
+          </button>
+        ))}
+      </div>
+
+      <div style="margin-top: 3rem; text-align: center;">
+        <a
+          href={HOTEL_CONFIG.cloudbedsBookingUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+        >
+          Reservar Estadía en Hotel Zuhe
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <dialog
+    id="lightbox-dialog"
+    style="margin: auto; border: 1px solid var(--border); border-radius: 16px; background: var(--bg-dark); color: var(--text-main); max-width: min(92vw, 920px); padding: 0; overflow: hidden;"
+  >
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.9rem 1.2rem; border-bottom: 1px solid var(--border);">
+      <strong id="lightbox-title" style="font-size: 1rem;"></strong>
+      <button
+        type="button"
+        id="lightbox-close"
+        aria-label="Cerrar imagen"
+        style="background: transparent; border: 1px solid var(--border); color: var(--text-main); border-radius: 999px; width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;"
+      >
+        <Icon name="x" size={18} />
+      </button>
+    </div>
+    <img id="lightbox-img" src="" alt="" style="width: 100%; max-height: 76vh; object-fit: contain; background: #1e160f;" />
+  </dialog>
+
+  <style>
+    dialog#lightbox-dialog::backdrop {
+      background: rgba(8, 5, 1, 0.82);
+      backdrop-filter: blur(4px);
+    }
+    .galeria-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary-light) !important;
+    }
+  </style>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.galeria-card');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = (btn as HTMLElement).dataset.filter || 'Todas';
+        buttons.forEach((b) => {
+          b.classList.remove('btn-primary');
+          b.classList.add('btn-outline');
+        });
+        btn.classList.remove('btn-outline');
+        btn.classList.add('btn-primary');
+
+        cards.forEach((card) => {
+          const el = card as HTMLElement;
+          const match = filter === 'Todas' || el.dataset.cat === filter;
+          el.style.display = match ? 'block' : 'none';
+        });
+      });
+    });
+
+    const dialog = document.getElementById('lightbox-dialog') as HTMLDialogElement;
+    const lbImg = document.getElementById('lightbox-img') as HTMLImageElement;
+    const lbTitle = document.getElementById('lightbox-title') as HTMLElement;
+    const lbClose = document.getElementById('lightbox-close') as HTMLButtonElement;
+
+    cards.forEach((card) => {
+      card.addEventListener('click', () => {
+        const el = card as HTMLElement;
+        lbImg.src = el.dataset.src || '';
+        lbImg.alt = el.dataset.alt || '';
+        lbTitle.textContent = el.dataset.title || '';
+        dialog.showModal();
+      });
+    });
+
+    lbClose?.addEventListener('click', () => dialog.close());
+    dialog?.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  </script>
+</Layout>

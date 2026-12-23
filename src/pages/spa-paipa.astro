@@ -1,0 +1,116 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { HOTEL_CONFIG } from '../data/hotel';
+---
+
+<Layout
+  title="Spa Zuhe y Terapia Biocuántica en Paipa | Hotel Zuhe"
+  description="Disfruta del Spa Zuhe en el 6to piso: terapia integrativa biocuántica, sauna, turco, jacuzzi, duchas de hidromasaje, masajes, estética facial y gimnasio en Paipa."
+  canonicalPath="/spa-paipa"
+  ogImage="/images/spa-zuhe.webp"
+  breadcrumbs={[
+    { name: "Inicio", url: "/" },
+    { name: "Spa Zuhe", url: "/spa-paipa" }
+  ]}
+>
+  <section class="section">
+    <div class="container">
+      <span class="badge">6to Piso • Bienestar Integral en Paipa</span>
+      <h1 class="section-title">Spa Zuhe: Un Oasis de Relax y Energía</h1>
+      <p class="section-subtitle">
+        Ubicado en el sexto piso del Hotel Zuhe, nuestro spa combina tecnología avanzada con técnicas holísticas para equilibrar cuerpo, mente y energía vital.
+      </p>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.75rem;">
+        <article style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;">
+          <img
+            src="/images/spa-zuhe.webp"
+            alt="Spa Zuhe Terapia Integrativa Biocuántica"
+            width="640"
+            height="420"
+            loading="lazy"
+            decoding="async"
+            style="height: 220px; width: 100%; object-fit: cover;"
+          />
+          <div style="padding: 1.75rem; display: flex; flex-direction: column; flex: 1;">
+            <h2 style="font-size: 1.45rem; margin-bottom: 0.6rem;">Terapia Integrativa Biocuántica</h2>
+            <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.35rem; flex: 1;">
+              Evaluación energética no invasiva con analizador biocuántico, biodescodificación y desbloqueo físico en cabina con masaje focalizado y aromaterapia.
+            </p>
+            <a
+              href={`https://wa.me/${HOTEL_CONFIG.whatsapp}?text=${encodeURIComponent("Hola Hotel Zuhe, me interesa agendar la Terapia Integrativa Biocuántica en Spa Zuhe.")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+              style="align-self: flex-start;"
+            >
+              Reservar Cita
+            </a>
+          </div>
+        </article>
+
+        <article style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;">
+          <img
+            src="/images/spa-masajes.webp"
+            alt="Circuito de Bienestar y Masajes en Spa Zuhe"
+            width="640"
+            height="420"
+            loading="lazy"
+            decoding="async"
+            style="height: 220px; width: 100%; object-fit: cover;"
+          />
+          <div style="padding: 1.75rem; display: flex; flex-direction: column; flex: 1;">
+            <h2 style="font-size: 1.45rem; margin-bottom: 0.6rem;">Circuito Hídrico &amp; Masajes</h2>
+            <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.35rem; flex: 1;">
+              Disfruta de sauna, baño turco, jacuzzi y bañera de hidromasajes, duchas de hidromasajes, área de masajes profesionales y acceso al gimnasio.
+            </p>
+            <a
+              href={`https://wa.me/${HOTEL_CONFIG.whatsapp}?text=${encodeURIComponent("Hola Hotel Zuhe, quisiera agendar un turno de Spa / Masajes y zonas húmedas.")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline"
+              style="align-self: flex-start;"
+            >
+              Agendar Spa &amp; Masajes
+            </a>
+          </div>
+        </article>
+
+        <article style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;">
+          <img
+            src="/images/spa-facial.webp"
+            alt="Estética Facial Básica en Spa Zuhe Paipa"
+            width="640"
+            height="420"
+            loading="lazy"
+            decoding="async"
+            style="height: 220px; width: 100%; object-fit: cover;"
+          />
+          <div style="padding: 1.75rem; display: flex; flex-direction: column; flex: 1;">
+            <h2 style="font-size: 1.45rem; margin-bottom: 0.6rem;">Estética Facial &amp; Planes Románticos</h2>
+            <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.35rem; flex: 1;">
+              Limpieza facial profesional en cabina con aromaterapia y musicoterapia para oxigenar e iluminar tu piel, además de planes románticos en Suite Zuhe.
+            </p>
+            <a
+              href={`https://wa.me/${HOTEL_CONFIG.whatsapp}?text=${encodeURIComponent("Hola Hotel Zuhe, deseo cotizar Estética Facial o Plan Romántico con Spa.")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline"
+              style="align-self: flex-start;"
+            >
+              Cotizar Plan
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <div style="margin-top: 3rem; background: var(--bg-section); border: 1px solid var(--border); border-radius: 16px; padding: 1.75rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;">
+        <div>
+          <h3 style="font-size: 1.35rem; margin-bottom: 0.3rem;">¿Planeas una escapada romántica en Paipa?</h3>
+          <p style="color: var(--text-muted); font-size: 0.94rem;">Combina tu sesión de Spa Zuhe con nuestra Suite Zuhe de 37 m² con jacuzzi privado y sala de estar.</p>
+        </div>
+        <a href="/habitaciones#suite-zuhe" class="btn btn-primary">Ver Suite Zuhe</a>
+      </div>
+    </div>
+  </section>
+</Layout>

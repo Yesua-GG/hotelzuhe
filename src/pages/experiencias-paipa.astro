@@ -1,0 +1,67 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { EXPERIENCIAS_PAIPA, HOTEL_CONFIG } from '../data/hotel';
+---
+
+<Layout
+  title="Experiencias y Qué Hacer en Paipa, Boyacá | Hotel Zuhe"
+  description="Descubre Paipa desde el Hotel Zuhe: Lago Sochagota, Termales de Paipa, Pantano de Vargas, Pueblito Boyacense, Queso Paipa y Turismo 3C en Boyacá."
+  canonicalPath="/experiencias-paipa"
+  ogImage="/images/lago-sochagota.webp"
+  breadcrumbs={[
+    { name: "Inicio", url: "/" },
+    { name: "Experiencias en Paipa", url: "/experiencias-paipa" }
+  ]}
+>
+  <section class="section">
+    <div class="container">
+      <span class="badge">Turismo 3C: Conocimiento, Conciencia y Cultura</span>
+      <h1 class="section-title">Qué Hacer en Paipa: Experiencias Cerca del Hotel Zuhe</h1>
+      <p class="section-subtitle">
+        Hospedarte en el corazón de Paipa te sitúa a minutos de las aguas termales, el Lago Sochagota, monumentos históricos y la gastronomía tradicional de Boyacá.
+      </p>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.75rem; margin-bottom: 3rem;">
+        {EXPERIENCIAS_PAIPA.map((exp) => (
+          <article style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;">
+            <img
+              src={exp.imagen}
+              alt={exp.alt}
+              width="640"
+              height="420"
+              loading="lazy"
+              decoding="async"
+              style="height: 220px; width: 100%; object-fit: cover;"
+            />
+            <div style="padding: 1.5rem; display: flex; flex-direction: column; flex: 1;">
+              <span class="badge" style="align-self: flex-start;">{exp.categoria}</span>
+              <h2 style="font-size: 1.45rem; margin-bottom: 0.5rem;">{exp.titulo}</h2>
+              <p style="color: var(--text-muted); font-size: 0.94rem; flex: 1;">{exp.descripcion}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div style="background: var(--bg-section); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.25rem;">
+        <div style="max-width: 620px;">
+          <h2 style="font-size: 1.65rem; margin-bottom: 0.45rem;">Reserva tu punto base en el centro de Paipa</h2>
+          <p style="color: var(--text-muted); font-size: 0.96rem;">
+            45 habitaciones con ascensor, desayuno incluido en Restaurante Nemqueteba, parqueadero gratuito y Spa Zuhe para recargar energías después de recorrer Boyacá.
+          </p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+          <a
+            href={HOTEL_CONFIG.cloudbedsBookingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+          >
+            Reservar Estadía
+          </a>
+          <a href="/habitaciones" class="btn btn-outline">Ver Habitaciones</a>
+          <a href="/spa-paipa" class="btn btn-outline">Ver Spa Zuhe</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

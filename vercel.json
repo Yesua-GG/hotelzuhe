@@ -1,0 +1,23 @@
+{
+  "redirects": [
+    { "source": "/HabitacionesZuhe", "destination": "/habitaciones", "permanent": true },
+    { "source": "/Sobre-nosotros", "destination": "/spa-paipa", "permanent": true },
+    { "source": "/actividades-y-servicios", "destination": "/salon-eventos-paipa", "permanent": true },
+    { "source": "/contacta", "destination": "/restaurante-paipa", "permanent": true },
+    { "source": "/EmprenialsTravels", "destination": "/experiencias-paipa", "permanent": true },
+    { "source": "/privacy", "destination": "/privacidad", "permanent": true },
+    { "source": "/Terms-and-conditions", "destination": "/terminos-y-condiciones", "permanent": true },
+    { "source": "/book-now", "destination": "https://hotels.cloudbeds.com/es/reservation/rSybMk", "permanent": true },
+    { "source": "/lago-sochagota", "destination": "/blog/lago-sochagota", "permanent": true },
+    { "source": "/cascada-chorro-blanco-en-paipa-aventura-bosque-altoandino-y-conexion-natural", "destination": "/blog/cascada-chorro-blanco-en-paipa-aventura-bosque-altoandino-y-conexion-natural", "permanent": true },
+    { "source": "/sabores-de-herencia", "destination": "/blog/sabores-de-herencia", "permanent": true },
+    { "source": "/dulces-que-guardan-la-memoria-del-fogon", "destination": "/blog/dulces-que-guardan-la-memoria-del-fogon", "permanent": true },
+    { "source": "/bebidas-ancestrales-y-dulces-que-se-beberian-con-la-memoria", "destination": "/blog/bebidas-ancestrales-y-dulces-que-se-beberian-con-la-memoria", "permanent": true },
+    { "source": "/carnes-que-cuentan-territorio-fuego-y-caracter", "destination": "/blog/carnes-que-cuentan-territorio-fuego-y-caracter", "permanent": true },
+    { "source": "/olla-fuego-y-dulce-memoria-ancestral", "destination": "/blog/olla-fuego-y-dulce-memoria-ancestral", "permanent": true },
+    { "source": "/desayunos-con-alma-y-raiz-en-el-hotel-zuhe", "destination": "/blog/desayunos-con-alma-y-raiz-en-el-hotel-zuhe", "permanent": true },
+    { "source": "/cocido-boyacense", "destination": "/blog/cocido-boyacense", "permanent": true },
+    { "source": "/amasijos-boyacenses", "destination": "/blog/amasijos-boyacenses", "permanent": true },
+    { "source": "/queso-paipa-el-tesoro-ancestral-que-identifica-a-boyaca", "destination": "/blog/queso-paipa-el-tesoro-ancestral-que-identifica-a-boyaca", "permanent": true }
+  ]
+}

@@ -1,0 +1,91 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { BLOG_POSTS } from '../../data/blog';
+
+const categorias = ['Todos', 'Turismo en Paipa', 'Naturaleza', 'Gastronomía'];
+---
+
+<Layout
+  title="Blog de Turismo y Gastronomía en Paipa | Hotel Zuhe"
+  description="Descubre guías locales de Paipa, Lago Sochagota, Cascada Chorro Blanco, Queso Paipa, Cocido Boyacense y tradiciones gastronómicas en el blog del Hotel Zuhe."
+  canonicalPath="/blog"
+  ogImage="/images/lago-sochagota.webp"
+  breadcrumbs={[
+    { name: "Inicio", url: "/" },
+    { name: "Blog", url: "/blog" }
+  ]}
+>
+  <section class="section">
+    <div class="container">
+      <span class="badge">Turismo 3C &amp; Sabores de Herencia</span>
+      <h1 class="section-title">Blog de Paipa, Boyacá y Gastronomía Ancestral</h1>
+      <p class="section-subtitle">
+        Historias, rutas turísticas y recetas tradicionales de la tierra de sumercé seleccionadas por Hotel Zuhe y Restaurante Nemqueteba.
+      </p>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2rem;">
+        {categorias.map((cat, idx) => (
+          <button
+            type="button"
+            data-filter={cat}
+            class={idx === 0 ? 'btn btn-primary blog-filter-btn' : 'btn btn-outline blog-filter-btn'}
+            style="padding: 0.5rem 1.15rem; font-size: 0.88rem;"
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 1.75rem;">
+        {BLOG_POSTS.map((post) => (
+          <article
+            class="blog-card"
+            data-cat={post.categoria}
+            style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;"
+          >
+            <img
+              src={post.imagen}
+              alt={post.titulo}
+              width="640"
+              height="400"
+              loading="lazy"
+              decoding="async"
+              style="width: 100%; height: 210px; object-fit: cover;"
+            />
+            <div style="padding: 1.5rem; display: flex; flex-direction: column; flex: 1;">
+              <span class="badge" style="align-self: flex-start;">{post.categoria}</span>
+              <h2 style="font-size: 1.35rem; margin-bottom: 0.55rem; line-height: 1.25;">{post.titulo}</h2>
+              <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.25rem; flex: 1;">{post.descripcion}</p>
+              <a href={`/blog/${post.slug}`} class="btn btn-outline" style="align-self: flex-start; padding: 0.5rem 1.1rem; font-size: 0.86rem;">
+                Leer Artículo
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const buttons = document.querySelectorAll('.blog-filter-btn');
+    const cards = document.querySelectorAll('.blog-card');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = (btn as HTMLElement).dataset.filter || 'Todos';
+        buttons.forEach((b) => {
+          b.classList.remove('btn-primary');
+          b.classList.add('btn-outline');
+        });
+        btn.classList.remove('btn-outline');
+        btn.classList.add('btn-primary');
+
+        cards.forEach((card) => {
+          const el = card as HTMLElement;
+          const match = filter === 'Todos' || el.dataset.cat === filter;
+          el.style.display = match ? 'flex' : 'none';
+        });
+      });
+    });
+  </script>
+</Layout>

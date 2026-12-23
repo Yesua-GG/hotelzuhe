@@ -1,0 +1,54 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { HOTEL_CONFIG } from '../data/hotel';
+---
+
+<Layout
+  title="Términos y Condiciones | Hotel Zuhe Paipa"
+  description="Términos y condiciones de reserva, check-in, check-out, política Pet Friendly y prevención ESCNNA en Hotel Zuhe, Paipa, Boyacá."
+  canonicalPath="/terminos-y-condiciones"
+  breadcrumbs={[
+    { name: "Inicio", url: "/" },
+    { name: "Términos y Condiciones", url: "/terminos-y-condiciones" }
+  ]}
+>
+  <section class="section">
+    <div class="container" style="max-width: 860px;">
+      <span class="badge">{HOTEL_CONFIG.rnt} • Paipa, Boyacá</span>
+      <h1 class="section-title">Términos y Condiciones de Reserva y Estadía</h1>
+      <p class="section-subtitle">
+        Condiciones generales aplicables a las reservas de alojamiento, spa, restaurante y salones de eventos en {HOTEL_CONFIG.nombre}.
+      </p>
+
+      <div style="display: flex; flex-direction: column; gap: 1.5rem; color: var(--text-muted); font-size: 0.96rem;">
+        <article style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem;">
+          <h2 style="font-size: 1.35rem; color: var(--primary-light); margin-bottom: 0.5rem;">1. Horarios de Check-in y Check-out</h2>
+          <p>
+            El registro de ingreso (check-in) inicia a las <strong>{HOTEL_CONFIG.checkinTime}</strong> y la salida (check-out) es hasta las <strong>{HOTEL_CONFIG.checkoutTime}</strong>. Contamos con recepción disponible las 24 horas del día. El ingreso anticipado o salida tardía está sujeto a disponibilidad.
+          </p>
+        </article>
+
+        <article style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem;">
+          <h2 style="font-size: 1.35rem; color: var(--primary-light); margin-bottom: 0.5rem;">2. Reservas, Cancelaciones y Registro</h2>
+          <p>
+            Las tarifas, disponibilidad y condiciones de cancelación o modificación se informan en el momento de confirmar tu reserva en nuestro motor oficial Cloudbeds. Todo huésped debe presentar documento de identidad vigente al momento del check-in.
+          </p>
+        </article>
+
+        <article style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem;">
+          <h2 style="font-size: 1.35rem; color: var(--primary-light); margin-bottom: 0.5rem;">3. Política Pet Friendly y Espacios Libres de Humo</h2>
+          <p>
+            Todas nuestras habitaciones son espacios libres de humo. Aceptamos mascotas bajo política Pet Friendly previa coordinación con recepción al {HOTEL_CONFIG.telefono} para garantizar la convivencia y el cuidado de las instalaciones.
+          </p>
+        </article>
+
+        <article style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem;">
+          <h2 style="font-size: 1.35rem; color: var(--primary-light); margin-bottom: 0.5rem;">4. Prevención ESCNNA (Ley 679 de 2001 y Ley 1336 de 2009)</h2>
+          <p>
+            En cumplimiento de la legislación colombiana vigente, {HOTEL_CONFIG.nombre} rechaza y denuncia cualquier forma de explotación sexual y comercial de niños, niñas y adolescentes (ESCNNA). El ingreso de menores de edad requiere la compañía de sus padres o autorización legal verificada.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+</Layout>

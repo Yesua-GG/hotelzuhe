@@ -1,0 +1,135 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BuscadorCloudbeds from '../components/BuscadorCloudbeds.astro';
+import Icon from '../components/Icon.astro';
+import { HABITACIONES, HOTEL_CONFIG } from '../data/hotel';
+
+const roomSchemas = HABITACIONES.map((hab) => ({
+  "@context": "https://schema.org",
+  "@type": "HotelRoom",
+  "name": hab.nombre,
+  "description": hab.descripcion,
+  "image": new URL(hab.imagen, Astro.site).toString(),
+  "url": new URL(`/habitaciones#${hab.slug}`, Astro.site).toString(),
+  "bed": {
+    "@type": "BedDetails",
+    "typeOfBed": hab.cama
+  },
+  "occupancy": {
+    "@type": "QuantitativeValue",
+    "value": hab.capacidad
+  }
+}));
+---
+
+<Layout
+  title="Habitaciones y Suite Zuhe en Paipa | Hotel Zuhe"
+  description="Conoce las 45 habitaciones de Hotel Zuhe en Paipa, Boyacá: Estándar, Twin, Triple, Familiar, Ejecutiva y Suite Zuhe con jacuzzi privado. Edificio con ascensor."
+  canonicalPath="/habitaciones"
+  ogImage="/images/hab-suite.webp"
+  alternates={{ es: '/habitaciones/', en: '/en/rooms/' }}
+  breadcrumbs={[
+    { name: "Inicio", url: "/" },
+    { name: "Habitaciones", url: "/habitaciones" }
+  ]}
+  extraSchemas={roomSchemas}
+>
+  <section class="section">
+    <div class="container">
+      <span class="badge">45 Habitaciones • Edificio con Ascensor y Accesibilidad</span>
+      <h1 class="section-title">Habitaciones y Suite en Hotel Zuhe Paipa</h1>
+      <p class="section-subtitle">
+        Elige entre nuestras 6 categorías diseñadas para descansar de verdad en el centro de Paipa, Boyacá. Todas incluyen desayuno en Restaurante Nemqueteba, Wi-Fi de alta velocidad y acceso en ascensor.
+      </p>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 2.5rem;">
+        <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem;">
+          <strong style="color: var(--primary-light); display: flex; align-items: center; gap: 0.45rem; margin-bottom: 0.3rem;">
+            <Icon name="utensils" size={17} /> Desayuno Incluido
+          </strong>
+          <span style="color: var(--text-muted); font-size: 0.9rem;">Cazuela paipana típica o desayuno americano en Restaurante Nemqueteba.</span>
+        </div>
+        <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem;">
+          <strong style="color: var(--primary-light); display: flex; align-items: center; gap: 0.45rem; margin-bottom: 0.3rem;">
+            <Icon name="elevator" size={17} /> Ascensor &amp; Accesibilidad
+          </strong>
+          <span style="color: var(--text-muted); font-size: 0.9rem;">Acceso en ascensor a todos los pisos y habitaciones accesibles para silla de ruedas.</span>
+        </div>
+        <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem;">
+          <strong style="color: var(--primary-light); display: flex; align-items: center; gap: 0.45rem; margin-bottom: 0.3rem;">
+            <Icon name="wifi" size={17} /> Wi-Fi Alta Velocidad
+          </strong>
+          <span style="color: var(--text-muted); font-size: 0.9rem;">Conexión estable en habitaciones, coworking y áreas comunes.</span>
+        </div>
+        <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem;">
+          <strong style="color: var(--primary-light); display: flex; align-items: center; gap: 0.45rem; margin-bottom: 0.3rem;">
+            <Icon name="paw" size={17} /> Pet Friendly
+          </strong>
+          <span style="color: var(--text-muted); font-size: 0.9rem;">Bienvenidos con tu mascota y parqueadero privado gratuito.</span>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 3rem;">
+        <BuscadorCloudbeds />
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 2.5rem;">
+        {HABITACIONES.map((hab) => (
+          <article id={hab.slug} style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));">
+            <img
+              src={hab.imagen}
+              alt={hab.nombre}
+              width="640"
+              height="420"
+              loading="lazy"
+              decoding="async"
+              style="height: 100%; min-height: 270px; width: 100%; object-fit: cover;"
+            />
+            <div style="padding: 2rem;">
+              <span style="color: var(--primary-light); font-size: 0.88rem; font-weight: 600;">{hab.capacidad} • {hab.cama} • {hab.area}</span>
+              <h2 style="font-size: 1.75rem; margin: 0.35rem 0 0.75rem;">{hab.nombre}</h2>
+              <p style="color: var(--text-muted); margin-bottom: 1.25rem;">{hab.descripcion}</p>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem;">
+                {hab.amenidades.map((a) => (
+                  <span style="background: rgba(209, 159, 78, 0.1); border: 1px solid rgba(209, 159, 78, 0.22); padding: 0.3rem 0.7rem; border-radius: 6px; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 0.35rem;">
+                    <span style="color: var(--primary-light); display: inline-flex;"><Icon name="check" size={14} /></span>
+                    <span>{a}</span>
+                  </span>
+                ))}
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
+                <a
+                  href={HOTEL_CONFIG.cloudbedsBookingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary"
+                >
+                  Reservar en Línea
+                </a>
+                <a
+                  href={`https://wa.me/${HOTEL_CONFIG.whatsapp}?text=${encodeURIComponent(`Hola Hotel Zuhe, deseo consultar disponibilidad y tarifa para ${hab.nombre}.`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-outline"
+                >
+                  Consultar por WhatsApp
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div style="margin-top: 3rem; background: var(--bg-section); border: 1px solid var(--border); border-radius: 16px; padding: 1.75rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;">
+        <div>
+          <h3 style="font-size: 1.35rem; margin-bottom: 0.3rem;">Complementa tu estadía en Paipa</h3>
+          <p style="color: var(--text-muted); font-size: 0.94rem;">Descubre nuestro Spa en el 6to piso y la gastronomía tradicional del Restaurante Nemqueteba.</p>
+        </div>
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+          <a href="/spa-paipa" class="btn btn-outline">Ver Spa Zuhe</a>
+          <a href="/restaurante-paipa" class="btn btn-outline">Ver Restaurante</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
