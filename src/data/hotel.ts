@@ -7,7 +7,6 @@ export const HOTEL_CONFIG = {
   whatsapp: "573168331559",
   email: "hotel.zuhe@yahoo.com",
   rnt: "RNT #9312",
-  numeroHabitaciones: 45,
   checkinTime: "15:00",
   checkoutTime: "13:00",
   cloudbedsBookingUrl: "https://hotels.cloudbeds.com/es/reservation/rSybMk",
@@ -126,7 +125,7 @@ export interface FaqItem {
 export const FAQS_HOTEL: FaqItem[] = [
   {
     pregunta: "¿El Hotel Zuhe en el centro de Paipa cuenta con ascensor?",
-    respuesta: "Sí. Hotel Zuhe cuenta con ascensor para acceder cómodamente a sus 45 habitaciones en todos los pisos, además de habitaciones con accesibilidad para silla de ruedas."
+    respuesta: "Sí. Hotel Zuhe cuenta con ascensor para acceder cómodamente a todas las habitaciones en cada piso, además de habitaciones con accesibilidad para silla de ruedas."
   },
   {
     pregunta: "¿El hotel es Pet Friendly (aceptan mascotas)?",
