@@ -1,0 +1,68 @@
+services:
+  - type: web
+    name: hotel-zuhe
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    headers:
+      - path: /images/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+    routes:
+      - type: redirect
+        source: /HabitacionesZuhe
+        destination: /habitaciones
+      - type: redirect
+        source: /Sobre-nosotros
+        destination: /spa-paipa
+      - type: redirect
+        source: /actividades-y-servicios
+        destination: /salon-eventos-paipa
+      - type: redirect
+        source: /contacta
+        destination: /restaurante-paipa
+      - type: redirect
+        source: /EmprenialsTravels
+        destination: /experiencias-paipa
+      - type: redirect
+        source: /privacy
+        destination: /privacidad
+      - type: redirect
+        source: /Terms-and-conditions
+        destination: /terminos-y-condiciones
+      - type: redirect
+        source: /book-now
+        destination: https://hotels.cloudbeds.com/es/reservation/rSybMk
+      - type: redirect
+        source: /lago-sochagota
+        destination: /blog/lago-sochagota
+      - type: redirect
+        source: /cascada-chorro-blanco-en-paipa-aventura-bosque-altoandino-y-conexion-natural
+        destination: /blog/cascada-chorro-blanco-en-paipa-aventura-bosque-altoandino-y-conexion-natural
+      - type: redirect
+        source: /sabores-de-herencia
+        destination: /blog/sabores-de-herencia
+      - type: redirect
+        source: /dulces-que-guardan-la-memoria-del-fogon
+        destination: /blog/dulces-que-guardan-la-memoria-del-fogon
+      - type: redirect
+        source: /bebidas-ancestrales-y-dulces-que-se-beberian-con-la-memoria
+        destination: /blog/bebidas-ancestrales-y-dulces-que-se-beberian-con-la-memoria
+      - type: redirect
+        source: /carnes-que-cuentan-territorio-fuego-y-caracter
+        destination: /blog/carnes-que-cuentan-territorio-fuego-y-caracter
+      - type: redirect
+        source: /olla-fuego-y-dulce-memoria-ancestral
+        destination: /blog/olla-fuego-y-dulce-memoria-ancestral
+      - type: redirect
+        source: /desayunos-con-alma-y-raiz-en-el-hotel-zuhe
+        destination: /blog/desayunos-con-alma-y-raiz-en-el-hotel-zuhe
+      - type: redirect
+        source: /cocido-boyacense
+        destination: /blog/cocido-boyacense
+      - type: redirect
+        source: /amasijos-boyacenses
+        destination: /blog/amasijos-boyacenses
+      - type: redirect
+        source: /queso-paipa-el-tesoro-ancestral-que-identifica-a-boyaca
+        destination: /blog/queso-paipa-el-tesoro-ancestral-que-identifica-a-boyaca
